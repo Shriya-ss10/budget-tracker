@@ -1,0 +1,293 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7f6;
+  line-height: 1.6;
+  color: #333;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 2rem auto;
+  background-color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 1rem;
+}
+
+.header h1 {
+  color: #2c3e50;
+  font-weight: 300;
+}
+
+.month-selector {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.month-selector select {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.controls-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.add-row-btn {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-bottom: 0; /* Remove existing margin */
+}
+
+.add-row-btn:hover {
+  background-color: #2ecc71;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+table th {
+  background-color: #f1f3f4;
+  color: #2c3e50;
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+table input,
+table select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.delete-btn {
+  background-color: transparent;
+  color: #e74c3c;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  font-size: 1.2rem;
+}
+
+.delete-btn:hover {
+  color: #c0392b;
+}
+
+.summary-section {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: #f1f3f4;
+  border-radius: 4px;
+  flex-wrap: wrap;
+}
+
+.summary-item {
+  text-align: center;
+  flex-grow: 1;
+  min-width: 150px;
+  margin: 0.5rem;
+}
+
+.summary-item strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+
+.income {
+  color: #27ae60;
+}
+.expense {
+  color: #e74c3c;
+}
+.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+@media (max-width: 1200px) {
+  .container {
+    width: 95%;
+    padding: 1.5rem;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .controls-wrapper {
+    gap: 1rem;
+  }
+
+  .add-row-btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+  }
+}
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+    width: 98%;
+    min-width: unset;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .controls-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .month-selector {
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .month-selector select {
+    width: 100%;
+    font-size: 0.95rem;
+  }
+
+  table th,
+  table td {
+    padding: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .summary-section {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .summary-item {
+    min-width: unset;
+    margin: 0.25rem 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding: 0.5rem;
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .header h1 {
+    font-size: 1.3rem;
+  }
+
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+    width: 100%;
+  }
+
+  table thead {
+    display: none;
+  }
+
+  table tr {
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    background: #fff;
+    padding: 0.5rem 0.25rem;
+  }
+
+  table td {
+    border: none;
+    position: relative;
+    padding-left: 50%;
+    min-height: 2.2rem;
+    font-size: 0.95rem;
+  }
+
+  table td:before {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    width: 45%;
+    white-space: nowrap;
+    font-weight: bold;
+    color: #888;
+    font-size: 0.93rem;
+    content: attr(data-label);
+  }
+
+  #budgetTable td:nth-child(1)::before {
+    content: "Date";
+  }
+  #budgetTable td:nth-child(2)::before {
+    content: "Description";
+  }
+  #budgetTable td:nth-child(3)::before {
+    content: "Type";
+  }
+  #budgetTable td:nth-child(4)::before {
+    content: "Amount";
+  }
+  #budgetTable td:nth-child(5)::before {
+    content: "Delete";
+  }
+
+  .summary-section {
+    padding: 0.25rem;
+    gap: 0.25rem;
+  }
+
+  .summary-item strong {
+    font-size: 1rem;
+  }
+}
